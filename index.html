@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fortnite Droid Build Checklist</title>
+    <style>
+    @import url('https://fonts.cdnfonts.com/css/gemunu-libre');
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            overflow-x: auto;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Gemunu Libre Medium", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            width: max-content;
+            min-width: min-content;
+            margin: 0 auto;
+            padding: calc(20px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: visible;
+            text-align: center;
+        }
+        .header-banner {
+            display: block;
+            width: 300px;
+            max-width: 85%;
+            height: auto;
+            margin: 0 auto 15px auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #111;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 16px;
+            font-size: 1em;
+        }
+
+        /* --- Profile Panel Styles --- */
+        .profile-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: #1e232a;
+            color: #f8f9fa;
+            border: 1px solid #343a40;
+            border-radius: 8px;
+            padding: 14px 20px;
+            margin: 0 auto 16px auto;
+            width: 100%;
+            max-width: 680px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .profile-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .profile-label {
+            font-weight: bold;
+            color: #00d2ff;
+            letter-spacing: 0.5px;
+            font-size: 0.95em;
+        }
+        .profile-select, .profile-input {
+            padding: 8px 11px;
+            border-radius: 4px;
+            border: 1px solid #495057;
+            background: #2b3038;
+            color: #fff;
+            font-size: 0.95em;
+        }
+        .profile-select:focus, .profile-input:focus {
+            outline: none;
+            border-color: #00d2ff;
+        }
+        .profile-pin-input {
+            width: 115px;
+            letter-spacing: 2px;
+        }
+        .profile-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: background-color 0.2s ease;
+        }
+        .profile-btn:hover { background-color: #0069d9; }
+        .profile-btn.create-btn { background-color: #28a745; }
+        .profile-btn.create-btn:hover { background-color: #218838; }
+        .profile-btn.logout-btn { background-color: #6c757d; }
+        .profile-btn.logout-btn:hover { background-color: #5a6268; }
+        .profile-status {
+            font-size: 0.9em;
+            color: #adb5bd;
+        }
+        .profile-status strong {
+            color: #28a745;
+        }
+        .profile-error {
+            color: #ff6b6b;
+            font-size: 0.9em;
+            font-weight: bold;
+            min-height: 1.2em;
+        }
+        .profile-cache-notice {
+            font-size: 0.85em;
+            color: #ffc107;
+            display: none;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .sort-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: background-color 0.2s ease;
+        }
+        .sort-btn:hover { background-color: #5a6268; }
+        .sort-btn.sort-active { background-color: #17a2b8; }
+        .sort-btn.sort-active:hover { background-color: #138496; }
+
+        /* --- Table & Filter Wrapper --- */
+        .table-responsive {
+            display: inline-block;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto 20px auto;
+            overflow: visible;
+            text-align: left;
+        }
+
+        /* --- Recipe Ingredient Filter Panel Styles --- */
+        .ingredient-filter-panel {
+            display: block;
+            width: 0;
+            min-width: 100%;
+            box-sizing: border-box;
+            background: #1e232a;
+            border: 1px solid #343a40;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 0 0 25px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            text-align: left;
+        }
+        .ingredient-filter-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            color: #f8f9fa;
+        }
+        .ingredient-filter-title {
+            letter-spacing: 1px;
+            font-size: 1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #00d2ff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .clear-ingredients-btn {
+            background-color: #343a40;
+            color: #ced4da;
+            border: 1px solid #495057;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            font-size: 0.85em;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .clear-ingredients-btn:hover {
+            background-color: #495057;
+            color: #fff;
+        }
+        .ingredient-chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .ingredient-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #2b3038;
+            color: #e9ecef;
+            border: 1px solid #495057;
+            padding: 5px 10px 5px 6px;
+            border-radius: 20px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+            font-weight: 600;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+        .ingredient-chip:hover {
+            background: #3a414d;
+            border-color: #00d2ff;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .ingredient-chip.active {
+            background: linear-gradient(135deg, #0056b3 0%, #00d2ff 100%);
+            color: #ffffff;
+            border-color: #00d2ff;
+            box-shadow: 0 0 8px rgba(0, 210, 255, 0.5);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+        }
+        .ingredient-chip-img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.3);
+            padding: 1px;
+        }
+
+        /* --- Table Styling --- */
+        table {
+            width: max-content;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 0;
+            table-layout: auto; 
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: center;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+        .col-name-head, td.droid-name-cell { min-width: 280px; }
+        .col-finish-head, .checkbox-cell { min-width: 105px; }
+
+        thead th {
+            border: 1px solid #ddd;
+        }
+        thead tr {
+            box-shadow: none !important;
+        }
+
+        th {
+            background-color: #0056b3;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+            white-space: nowrap; 
+        }
+
+        .stats-row th {
+            background-color: transparent; 
+            border: 1px solid transparent; 
+            border-bottom: 1px solid #ddd; 
+            text-shadow: none;
+            padding: 5px 0 10px 0;
+        }
+        .header-stats {
+            display: block;
+            font-size: 1em; 
+            font-weight: 600;
+            color: #111; 
+            letter-spacing: 0.5px;
+        }
+        .sub-stat-text {
+            display: block;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .header-title {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        th.th-default, .col-default { 
+            background: 
+                linear-gradient(105deg, rgba(255,255,255,0) 20%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 80%),
+                linear-gradient(135deg, #5c6670 0%, #838e96 40%, #464f57 100%);
+        }
+
+        th.th-gold, .col-gold { 
+            position: relative;
+            background: 
+                linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.4) 25%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.2) 35%, transparent 50%),
+                linear-gradient(135deg, #7a3a00 0%, #b86e00 20%, #ffc800 45%, #ffea80 50%, #ffb800 65%, #995c00 85%, #522800 100%);
+            background-size: 100% 100%;
+        }
+
+        th.th-diamond, .col-diamond { 
+            position: relative;
+            background: 
+                linear-gradient(135deg, transparent 25%, rgba(176, 242, 255, 0.08) 25%, rgba(176, 242, 255, 0.08) 50%, transparent 50%),
+                linear-gradient(45deg, transparent 25%, rgba(176, 242, 255, 0.08) 25%, rgba(176, 242, 255, 0.08) 50%, transparent 50%),
+                linear-gradient(135deg, #b0f2ff 0%, #29c9f5 35%, #076dec 75%, #03216b 100%);
+            background-size: 20px 20px, 20px 20px, auto;
+        }
+
+        th.th-rainbow, .col-rainbow { 
+            background: 
+                linear-gradient(105deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0) 60%),
+                linear-gradient(135deg, #ff4e50, #f9d423, #a8ff78, #1fd1f9, #b388eb, #ff4e50); 
+            background-size: 100% 100%;
+        }
+
+        th.th-beskar, .col-beskar { 
+            background: 
+                linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%),
+                repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 3px),
+                linear-gradient(135deg, #383838 0%, #a3a3a3 20%, #424242 40%, #b5b5b5 60%, #2b2b2b 80%, #858585 100%); 
+            background-size: 100% 100%;
+        }
+
+        th.th-galactic, .col-galactic { 
+            position: relative;
+            background: 
+                radial-gradient(1.5px 1.5px at 20% 30%, #ffffff 100%, transparent),
+                radial-gradient(1px 1px at 70% 60%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 40% 80%, #ffffff 100%, transparent),
+                radial-gradient(1.5px 1.5px at 80% 10%, #ffffff 100%, transparent),
+                linear-gradient(135deg, #0b051a 0%, #2d1657 40%, #150936 70%, #421045 100%);
+            background-size: 60px 60px, 80px 80px, 100px 100px, 70px 70px, 100% 100%;
+        }
+
+        th.th-stellar, .col-stellar {
+            position: relative;
+            background: 
+                radial-gradient(3px 3px at 45% 25%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 50% 55%, #fffdf0 100%, transparent),
+                radial-gradient(2.5px 2.5px at 30% 15%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 68% 28%, #fffae0 100%, transparent),
+                radial-gradient(1px 1px at 15% 35%, #ffe6a3 100%, transparent),
+                radial-gradient(1px 1px at 85% 65%, #ffd480 100%, transparent),
+                radial-gradient(ellipse 70% 40% at 50% 50%, rgba(255, 235, 170, 0.85) 0%, rgba(240, 175, 60, 0.5) 30%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 30% 40%, rgba(255, 190, 80, 0.7) 0%, rgba(185, 95, 20, 0.4) 45%, transparent 75%),
+                radial-gradient(ellipse 80% 30% at 70% 60%, rgba(255, 215, 110, 0.6) 0%, rgba(160, 75, 15, 0.35) 50%, transparent 80%),
+                linear-gradient(145deg, rgba(255, 225, 150, 0.6) 0%, rgba(215, 135, 40, 0.7) 25%, rgba(95, 45, 10, 0.8) 55%, rgba(20, 10, 5, 0.95) 85%),
+                linear-gradient(35deg, rgba(15, 8, 4, 0.95) 0%, rgba(160, 75, 15, 0.5) 45%, rgba(255, 235, 170, 0.6) 70%, rgba(35, 15, 5, 0.9) 100%),
+                #0d0805;
+            background-size: 90px 90px, 110px 110px, 80px 80px, 120px 120px, 40px 40px, 60px 60px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+        }
+
+        th.th-kyber, .col-kyber {
+            position: relative;
+            background: 
+                radial-gradient(circle at 12% 18%, rgba(0, 240, 255, 0.85) 0%, transparent 42%),
+                radial-gradient(circle at 88% 20%, rgba(0, 255, 102, 0.8) 0%, transparent 42%),
+                radial-gradient(circle at 50% 15%, rgba(255, 225, 0, 0.8) 0%, transparent 40%),
+                radial-gradient(circle at 85% 55%, rgba(255, 35, 35, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 48% 55%, rgba(255, 0, 160, 0.7) 0%, transparent 50%),
+                radial-gradient(circle at 18% 82%, rgba(204, 0, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 88%, rgba(0, 255, 200, 0.65) 0%, transparent 42%),
+                linear-gradient(135deg, #03001e 0%, #12002b 35%, #240038 70%, #001222 100%);
+            box-shadow: inset 0 0 14px rgba(0, 240, 255, 0.4);
+        }
+
+        th.th-scourge, .col-scourge {
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(20, 5, 35, 0.85) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23000000' stroke-opacity='0.75' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M10 10 Q 30 70 60 40 T 110 110' /%3E%3Cpath d='M110 10 Q 50 40 80 90 T 10 100' /%3E%3Cpath d='M30 110 Q 70 20 10 50' /%3E%3Cpath d='M90 5 Q 20 80 105 70' /%3E%3C/g%3E%3Cg fill='none' stroke='%23000000' stroke-opacity='0.9' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M0 60 Q 40 10 80 60 T 120 60' /%3E%3Cpath d='M60 0 Q 110 40 60 80 T 60 120' /%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(ellipse at 25% 25%, rgba(147, 51, 234, 0.45) 0%, transparent 60%),
+                radial-gradient(ellipse at 75% 75%, rgba(109, 40, 217, 0.45) 0%, transparent 60%),
+                linear-gradient(135deg, #1e0538 0%, #3b0764 45%, #2e1065 75%, #18032e 100%);
+            background-size: 100% 100%, 100px 100px, 100% 100%, 100% 100%, 100% 100%;
+            box-shadow: inset 0 0 14px rgba(168, 85, 247, 0.35), inset 0 0 6px rgba(0, 0, 0, 0.8);
+        }
+
+        .completed-header-bg th { background: #28a745 !important; }
+
+        .filter-header { cursor: pointer; user-select: none; transition: opacity 0.2s ease; }
+        .filter-header:hover { opacity: 0.85; }
+        .filter-active { box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.8); text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+        .filter-active::after { content: ' 🔍'; font-size: 0.9em; position: absolute; top: 5px; right: 5px;}
+
+        /* Card Spacer */
+        .card-spacer td {
+            height: 16px;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+
+        tr.main-droid-row td:first-child { border-top-left-radius: 8px; }
+        tr.main-droid-row td:last-child { border-top-right-radius: 8px; }
+
+        tr.main-droid-row:not(.has-fusion) td,
+        tr.main-droid-row.fusion-hidden td {
+            box-shadow: 0 8px 10px -3px rgba(0, 0, 0, 0.3) !important;
+            border-bottom: 1px solid #ddd !important;
+        }
+        tr.main-droid-row:not(.has-fusion) td:first-child,
+        tr.main-droid-row.fusion-hidden td:first-child { 
+            border-bottom-left-radius: 8px !important; 
+        }
+        tr.main-droid-row:not(.has-fusion) td:last-child,
+        tr.main-droid-row.fusion-hidden td:last-child { 
+            border-bottom-right-radius: 8px !important; 
+        }
+
+        tr.main-droid-row.has-fusion td {
+            border-bottom: none !important; 
+            box-shadow: none !important; 
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+        }
+
+        .fusion-row td {
+            background-color: #d4d4d4 !important;
+            border-top: none !important;
+            border-bottom: 1px solid #bbb;
+            border-left: 1px solid #bbb;
+            border-right: 1px solid #bbb;
+            padding: 6px 12px 10px 12px;
+            text-align: center;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            box-shadow: 0 8px 10px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .fusion-recipe-text {
+            font-size: 1.1em;
+            color: #111;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+            white-space: nowrap;
+        }
+
+        .recipe-mini-img {
+            width: 28px;
+            height: 28px;
+            vertical-align: middle;
+            border-radius: 4px;
+            margin: 0 4px 0 6px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 3px rgba(0,0,0,0.5));
+        }
+
+        /* --- Droid Name & Type Styles --- */
+        td.droid-name-cell { 
+            text-align: left; font-weight: bold; background-color: transparent; 
+            color: #111; transition: background-color 0.2s ease, color 0.2s ease; 
+            position: relative; overflow: visible; 
+            white-space: nowrap;
+        }
+        td.droid-name-cell:hover { z-index: 999; }
+        .droid-name-wrapper { display: flex; align-items: center; white-space: nowrap; position: relative; z-index: 1; overflow: visible; }
+        .droid-name-text { font-family: 'Gemunu Libre Medium', sans-serif; letter-spacing: 1px; font-size: 1.25em; white-space: nowrap; }
+
+        .droid-meta-container {
+            display: flex;
+            align-items: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .type-icon {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            margin-right: 8px;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+            background: #111;
+            border-radius: 6px;
+            padding: 3px;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badges-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .rarity-badge { 
+            display: inline-block; 
+            width: 75px; 
+            padding: 3px 0; 
+            border-radius: 4px; 
+            flex-shrink: 0; 
+            text-align: center; 
+            font-size: 0.85em; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            border: 1px solid rgba(0,0,0,0.3); 
+            box-shadow: inset 0 0 4px rgba(255,255,255,0.3); 
+            color: white; 
+            text-shadow: 0 2px 3px rgba(0,0,0,0.8); 
+        }
+        .rarity-Common { background-color: #8c8c8c; } 
+        .rarity-Rare { background-color: #32e6ff; } 
+        .rarity-Epic { background-color: #9b62ff; } 
+        .rarity-Legendary { background-color: #ffa12b; } 
+        .rarity-Mythic { background-color: #ff32b6; } 
+        .rarity-Iconic { background-color: #ffe16d; } 
+
+        .droid-photo { 
+            width: 40px; height: 40px; border-radius: 4px; margin-right: 8px; object-fit: contain; 
+            flex-shrink: 0; cursor: pointer; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8)); 
+            transition: transform 0.2s ease, filter 0.2s ease; position: relative; z-index: 10;
+        }
+        .droid-photo:hover { transform: scale(2.2); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 1)); z-index: 1000; position: relative; }
+
+        /* --- Hover Popup Container Styles (Desktop Hover) --- */
+        .variant-hover-container { 
+            position: absolute; 
+            bottom: 110%; 
+            left: 50%; 
+            width: 360px; 
+            height: 360px; 
+            border-radius: 12px; 
+            z-index: 1001; 
+            opacity: 0; 
+            visibility: hidden; 
+            pointer-events: none; 
+            transform: translateX(-50%) translateY(10px); 
+            transition: all 0.2s ease; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            padding: 16px; 
+            box-sizing: border-box; 
+            border: 20px solid #666; 
+            box-shadow: 0 12px 28px rgba(0,0,0,0.85); 
+        }
+        @media (hover: hover) {
+            .checkbox-container:hover .variant-hover-container,
+            .kyber-sub-item:hover .variant-hover-container,
+            .scourge-sub-item:hover .variant-hover-container { 
+                opacity: 1; 
+                visibility: visible; 
+                transform: translateX(-50%) translateY(0); 
+            }
+            .col-kyber .kyber-sub-item:hover .variant-hover-container,
+            .col-scourge .scourge-sub-item:hover .variant-hover-container {
+                transform: translateY(0);
+            }
+        }
+
+        /* Keep rightmost column popups inside the screen */
+        .col-kyber .variant-hover-container,
+        .col-scourge .variant-hover-container {
+            left: auto;
+            right: 0;
+            transform: translateY(10px);
+        }
+
+        /* --- Shared Finish Backgrounds (Hover Cards & Touch Modal Card) --- */
+        .variant-hover-container.col-default, .preview-card-bg.col-default { background: linear-gradient(135deg, #5c6670 0%, #838e96 40%, #464f57 100%); }
+        .variant-hover-container.col-gold, .preview-card-bg.col-gold { background: linear-gradient(135deg, #7a3a00 0%, #b86e00 20%, #ffc800 45%, #ffea80 50%, #ffb800 65%, #995c00 85%, #522800 100%); }
+        .variant-hover-container.col-diamond, .preview-card-bg.col-diamond { 
+            background: 
+                linear-gradient(135deg, transparent 25%, rgba(176, 242, 255, 0.08) 25%, rgba(176, 242, 255, 0.08) 50%, transparent 50%),
+                linear-gradient(45deg, transparent 25%, rgba(176, 242, 255, 0.08) 25%, rgba(176, 242, 255, 0.08) 50%, transparent 50%),
+                linear-gradient(135deg, #b0f2ff 0%, #29c9f5 35%, #076dec 75%, #03216b 100%);
+            background-size: 20px 20px, 20px 20px, auto;
+        }
+        .variant-hover-container.col-rainbow, .preview-card-bg.col-rainbow { background: linear-gradient(135deg, #ff4e50, #f9d423, #a8ff78, #1fd1f9, #b388eb, #ff4e50); }
+        .variant-hover-container.col-beskar, .preview-card-bg.col-beskar { background: linear-gradient(135deg, #383838 0%, #a3a3a3 20%, #424242 40%, #b5b5b5 60%, #2b2b2b 80%, #858585 100%); }
+        .variant-hover-container.col-galactic, .preview-card-bg.col-galactic { 
+            background: 
+                radial-gradient(2px 2px at 15% 25%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 75% 65%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 40% 85%, #ffffff 100%, transparent),
+                linear-gradient(135deg, #0b051a 0%, #2d1657 40%, #150936 70%, #421045 100%);
+            background-size: 70px 70px, 90px 90px, 80px 80px, 100% 100%;
+        }
+        .variant-hover-container.col-stellar, .preview-card-bg.col-stellar {
+            background: 
+                radial-gradient(3px 3px at 45% 25%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 50% 55%, #fffdf0 100%, transparent),
+                radial-gradient(2.5px 2.5px at 30% 15%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 68% 28%, #fffae0 100%, transparent),
+                radial-gradient(1px 1px at 15% 35%, #ffe6a3 100%, transparent),
+                radial-gradient(1px 1px at 85% 65%, #ffd480 100%, transparent),
+                radial-gradient(ellipse 70% 40% at 50% 50%, rgba(255, 235, 170, 0.85) 0%, rgba(240, 175, 60, 0.5) 30%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 30% 40%, rgba(255, 190, 80, 0.7) 0%, rgba(185, 95, 20, 0.4) 45%, transparent 75%),
+                radial-gradient(ellipse 80% 30% at 70% 60%, rgba(255, 215, 110, 0.6) 0%, rgba(160, 75, 15, 0.35) 50%, transparent 80%),
+                linear-gradient(145deg, rgba(255, 225, 150, 0.6) 0%, rgba(215, 135, 40, 0.7) 25%, rgba(95, 45, 10, 0.8) 55%, rgba(20, 10, 5, 0.95) 85%),
+                linear-gradient(35deg, rgba(15, 8, 4, 0.95) 0%, rgba(160, 75, 15, 0.5) 45%, rgba(255, 235, 170, 0.6) 70%, rgba(35, 15, 5, 0.9) 100%),
+                #0d0805;
+            background-size: 90px 90px, 110px 110px, 80px 80px, 120px 120px, 40px 40px, 60px 60px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+        }
+        .variant-hover-container.col-kyber, .preview-card-bg.col-kyber {
+            background: 
+                radial-gradient(circle at 12% 18%, rgba(0, 240, 255, 0.85) 0%, transparent 42%),
+                radial-gradient(circle at 88% 20%, rgba(0, 255, 102, 0.8) 0%, transparent 42%),
+                radial-gradient(circle at 50% 15%, rgba(255, 225, 0, 0.8) 0%, transparent 40%),
+                radial-gradient(circle at 85% 55%, rgba(255, 35, 35, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 48% 55%, rgba(255, 0, 160, 0.7) 0%, transparent 50%),
+                radial-gradient(circle at 18% 82%, rgba(204, 0, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 88%, rgba(0, 255, 200, 0.65) 0%, transparent 42%),
+                linear-gradient(135deg, #03001e 0%, #12002b 35%, #240038 70%, #001222 100%);
+            box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.5), 0 12px 28px rgba(0,0,0,0.85);
+        }
+        .variant-hover-container.col-scourge, .preview-card-bg.col-scourge {
+            background: 
+                radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(20, 5, 35, 0.85) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23000000' stroke-opacity='0.75' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M10 10 Q 40 90 80 50 T 150 150' /%3E%3Cpath d='M150 10 Q 70 50 110 120 T 10 140' /%3E%3Cpath d='M40 150 Q 90 30 10 70' /%3E%3Cpath d='M120 10 Q 30 110 140 90' /%3E%3C/g%3E%3Cg fill='none' stroke='%23000000' stroke-opacity='0.9' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M0 80 Q 50 15 100 80 T 160 80' /%3E%3Cpath d='M80 0 Q 140 50 80 100 T 80 160' /%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(ellipse at 25% 25%, rgba(147, 51, 234, 0.45) 0%, transparent 60%),
+                radial-gradient(ellipse at 75% 75%, rgba(109, 40, 217, 0.45) 0%, transparent 60%),
+                linear-gradient(135deg, #1e0538 0%, #3b0764 45%, #2e1065 75%, #18032e 100%);
+            background-size: 100% 100%, 140px 140px, 100% 100%, 100% 100%, 100% 100%;
+            box-shadow: inset 0 0 18px rgba(168, 85, 247, 0.4), inset 0 0 8px rgba(0, 0, 0, 0.85), 0 12px 28px rgba(0,0,0,0.85);
+        }
+
+        .variant-hover-photo { width: 100%; flex: 1; min-height: 0; object-fit: contain; filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1.5)); }
+
+        .hover-recipe-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            width: 100%;
+            flex-shrink: 0;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,1), 0 0 8px rgba(255,255,255,0.2);
+            box-sizing: border-box;
+        }
+        .hover-recipe-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1)) drop-shadow(0 0 2px rgba(255,255,255,0.8));
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 2px;
+        }
+        .hover-recipe-plus {
+            color: #fff;
+            font-weight: 900;
+            font-size: 1em;
+            text-shadow: 0 0 8px rgba(255,255,255,1), 0 0 4px rgba(255,255,255,0.8);
+        }
+
+        /* --- Touch Preview Button (Shown on Touchscreens / Mobile) --- */
+        .touch-preview-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.45);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+            padding: 2px 5px;
+            margin-left: 5px;
+            font-size: 0.78em;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .touch-preview-btn:active {
+            background: rgba(0, 210, 255, 0.75);
+            transform: scale(0.95);
+        }
+
+        /* --- Variant & Image Preview Modal --- */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            padding: 16px;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .preview-modal-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: min(380px, 92vw);
+            max-height: 88vh;
+            border-radius: 14px;
+            padding: 16px;
+            border: 14px solid #666;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.95);
+            background-color: #111;
+            position: relative;
+        }
+        .preview-modal-title {
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.15em;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+            background: rgba(0, 0, 0, 0.55);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .preview-modal-card img.modal-main-photo {
+            width: 100%;
+            max-height: 52vh;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1));
+        }
+        .preview-modal-close-hint {
+            margin-top: 10px;
+            font-size: 0.82em;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .sparkle-icon { cursor: pointer; filter: grayscale(100%); opacity: 0.4; margin-right: 8px; transition: all 0.2s ease; user-select: none; display: inline-block; }
+        .sparkle-icon.active { filter: brightness(0) invert(1) drop-shadow(0 0 4px white); opacity: 1; }
+
+        tr.row-flawless td.droid-name-cell { 
+            background: linear-gradient(115deg, #e6e6e6 0%, #cccccc 30%, #ffffff 50%, #cccccc 70%, #e6e6e6 100%) !important; 
+            background-size: 100% auto !important; 
+            color: #2b2b2b !important; 
+            --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z'/%3E%3C/svg%3E");
+        }
+        tr.row-flawless td.droid-name-cell .droid-name-wrapper span:not(.rarity-badge) { color: #2b2b2b !important; font-weight: bold; text-shadow: 1px 1px 2px rgba(255,255,255,0.8); }
+
+        tr.row-flawless td.droid-name-cell::before {
+            content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-repeat: no-repeat; filter: drop-shadow(0 0 4px white);
+            background-image: var(--star), var(--star), var(--star), var(--star), var(--star), var(--star);
+            background-position: 5% 20%, 25% 85%, 45% 15%, 65% 75%, 85% 30%, 95% 85%;
+            background-size: 10px 10px, 14px 14px, 8px 8px, 16px 16px, 12px 12px, 15px 15px;
+            opacity: 0.8;
+        }
+
+        td.droid-name-cell.row-complete { background-color: #c3e6cb !important; color: #1e5631; }
+        .checkbox-cell { transition: background 0.2s ease; color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.7); position: relative; white-space: nowrap; }
+        .checkbox-cell:hover { z-index: 999; }
+        .checkbox-cell.checked-cell { background: #d4edda !important; color: #155724 !important; text-shadow: none; }
+
+        .checkbox-container { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; z-index: 2; white-space: nowrap;}
+
+        /* --- Kyber & Scourge Group Controls --- */
+        .kyber-group-container, .scourge-group-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            align-items: flex-start;
+            justify-content: center;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 2px 0;
+            font-size: 1em;
+            white-space: nowrap;
+        }
+        .kyber-sub-item, .scourge-sub-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            white-space: nowrap;
+        }
+
+        .kyber-sub-item.kyber-main,
+        .scourge-sub-item.scourge-main {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+            margin-bottom: 3px;
+            padding-bottom: 2px;
+        }
+
+        .kyber-sub-item.kyber-sub,
+        .scourge-sub-item.scourgedex-sub {
+            padding-left: 12px;
+        }
+
+        .kyber-sub-item.kyber-main label,
+        .scourge-sub-item.scourge-main label {
+            font-size: 1em;
+            font-weight: normal;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+        .kyber-sub-item.kyber-sub label,
+        .scourge-sub-item.scourgedex-sub label {
+            font-size: 0.8em;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        input[type="checkbox"] { margin-right: 4px; width: 14px; height: 14px; cursor: pointer; flex-shrink: 0; }
+        label { cursor: pointer; user-select: none; font-size: 1em; white-space: nowrap; }
+
+        .reset-btn { display: block; margin: 20px auto 0 auto; background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .reset-btn:hover { background-color: #bd2130; }
+
+        .confirm-modal { display: none; position: fixed; z-index: 1100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); justify-content: center; align-items: center; padding: 16px; }
+        .confirm-box { background: white; padding: 24px; border-radius: 8px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .confirm-actions { margin-top: 20px; display: flex; justify-content: center; gap: 12px; }
+        .confirm-btn { padding: 10px 18px; border-radius: 4px; border: none; cursor: pointer; font-weight: bold; }
+        .confirm-yes { background-color: #dc3545; color: white; }
+        .confirm-no { background-color: #6c757d; color: white; }
+
+        /* --- Mobile & Tablet Responsive Overrides --- */
+        @media (max-width: 1180px) {
+            html {
+                overflow-x: hidden;
+            }
+            body {
+                width: 100%;
+                max-width: 100vw;
+                min-width: 0;
+                margin: 0;
+                border-radius: 0;
+                padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+                overflow-x: hidden;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            .subtitle {
+                font-size: 0.9em;
+            }
+            .profile-panel {
+                padding: 12px;
+            }
+            .table-responsive {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 8px;
+            }
+            .ingredient-filter-panel {
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 18px;
+            }
+            .droid-photo:hover {
+                transform: none;
+            }
+        }
+
+        /* Show tap-to-preview button and enlarge tap targets on touchscreens */
+        @media (hover: none), (pointer: coarse) {
+            .touch-preview-btn {
+                display: inline-flex;
+            }
+            input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+                margin-right: 6px;
+            }
+            .kyber-group-container, .scourge-group-container {
+                gap: 5px;
+            }
+            .sparkle-icon {
+                font-size: 1.2em;
+                padding: 2px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img class="header-banner" src="https://static.wikia.nocookie.net/star-wars-droid-tycoon/images/2/26/Main_Foto_-_Droid_Tycoon_Page.jpg/" alt="Droid Tycoon Banner">
+    <h1>Droid Build Checklist</h1>
+    <div id="sync-subtitle" class="subtitle">Select or create a profile to sync progress to the cloud</div>
+
+    <!-- Family Profile Management Panel -->
+    <div class="profile-panel">
+        <div class="profile-controls-row" id="profile-auth-row">
+            <span class="profile-label">👤 Profile:</span>
+            <select id="profile-select" class="profile-select" onchange="handleProfileSelectChange()">
+                <option value="">-- Select Profile --</option>
+                <option value="__new__">➕ Add New Profile...</option>
+            </select>
+            <input type="text" id="new-profile-name" class="profile-input" placeholder="New Profile Name" style="display: none;" maxlength="30">
+            <input type="password" id="profile-pin" class="profile-input profile-pin-input" placeholder="PIN (4+ digits)" inputmode="numeric" pattern="[0-9]*" maxlength="12">
+            <button id="profile-action-btn" class="profile-btn" onclick="submitProfileAction()">Load Profile</button>
+        </div>
+
+        <div class="profile-controls-row" id="profile-active-row" style="display: none;">
+            <span class="profile-status">Active Profile: <strong id="active-profile-display"></strong></span>
+            <button class="profile-btn logout-btn" onclick="switchProfile()">Switch / Lock Profile</button>
+        </div>
+
+        <div id="profile-cache-notice" class="profile-cache-notice">
+            ⚠️ Local browser progress detected — creating a new profile will migrate this progress to the cloud and clear your local cache.
+        </div>
+        <div id="profile-error" class="profile-error"></div>
+    </div>
+
+    <div class="top-controls">
+        <button id="sort-toggle-btn" class="sort-btn" onclick="toggleSort()">🔤 Sort: Alphabetical</button>
+    </div>
+
+    <div class="table-responsive">
+        <!-- Recipe Ingredient Filter Section (Wraps cleanly to table width on PC and screen width on mobile) -->
+        <div class="ingredient-filter-panel">
+            <div class="ingredient-filter-header">
+                <span class="ingredient-filter-title">🛠️ Filter by Recipe Ingredient:</span>
+                <button class="clear-ingredients-btn" onclick="clearIngredientFilters()">Clear Ingredient Filters</button>
+            </div>
+            <div id="ingredient-chips" class="ingredient-chips-container"></div>
+        </div>
+
+        <table>
+            <colgroup>
+                <col class="col-name-head">
+                <col class="col-finish-head" span="7">
+                <col class="col-kyber-head">
+                <col class="col-scourge-head">
+            </colgroup>
+            <thead>
+                <tr class="stats-row">
+                    <th><div id="stat-flawless" class="header-stats">0/0 (0%)</div></th>
+                    <th><div id="stat-default" class="header-stats">0/0 (0%)</div></th>
+                    <th><div id="stat-gold" class="header-stats">0/0 (0%)</div></th>
+                    <th><div id="stat-diamond" class="header-stats">0/0 (0%)</div></th>
+                    <th><div id="stat-rainbow" class="header-stats">0/0 (0%)</div></th>
+                    <th><div id="stat-beskar" class="header-stats">0/0 (0%)</div></th>
+                    <th><div id="stat-galactic" class="header-stats">0/0 (0%)</div></th>
+                    <th><div id="stat-stellar" class="header-stats">0/0 (0%)</div></th>
+                    <th><div id="stat-kyber" class="header-stats">0/0 (0%)</div></th>
+                    <th>
+                        <div id="stat-scourge" class="header-stats">0/0 (0%)</div>
+                        <span id="stat-scourgedex" class="sub-stat-text">Scourgedex: 0/0</span>
+                    </th>
+                </tr>
+                <tr class="title-row">
+                    <th><span class="header-title">Droid Name</span></th>
+                    <th class="th-default filter-header" onclick="toggleFilter('default')" title="Click to filter unchecked"><span class="header-title">Default</span></th>
+                    <th class="th-gold filter-header" onclick="toggleFilter('gold')" title="Click to filter unchecked"><span class="header-title" style="position: relative; z-index: 2;">Gold</span></th>
+                    <th class="th-diamond filter-header" onclick="toggleFilter('diamond')" title="Click to filter unchecked"><span class="header-title" style="position: relative; z-index: 2;">Diamond</span></th>
+                    <th class="th-rainbow filter-header" onclick="toggleFilter('rainbow')" title="Click to filter unchecked"><span class="header-title">Rainbow</span></th>
+                    <th class="th-beskar filter-header" onclick="toggleFilter('beskar')" title="Click to filter unchecked"><span class="header-title">Beskar</span></th>
+                    <th class="th-galactic filter-header" onclick="toggleFilter('galactic')" title="Click to filter unchecked"><span class="header-title" style="position: relative; z-index: 2;">Galactic</span></th>
+                    <th class="th-stellar filter-header" onclick="toggleFilter('stellar')" title="Click to filter unchecked"><span class="header-title" style="position: relative; z-index: 2;">Stellar</span></th>
+                    <th class="th-kyber filter-header" onclick="toggleFilter('kyber')" title="Click to filter unchecked"><span class="header-title" style="position: relative; z-index: 2;">Kyber</span></th>
+                    <th class="th-scourge filter-header" onclick="toggleFilter('scourge')" title="Click to filter unchecked"><span class="header-title" style="position: relative; z-index: 2;">Scourge</span></th>
+                </tr>
+                <tr class="card-spacer"><td colspan="10"></td></tr>
+            </thead>
+            <tbody id="checklist-table-body">
+                <tr>
+                    <td colspan="10" style="padding: 24px; font-weight: bold; color: #555;">Loading droids from database...</td>
+                </tr>
+            </tbody>
+            <tbody id="completed-header" style="display: none;">
+                <tr class="card-spacer"><td colspan="10"></td></tr>
+                <tr class="section-header-row completed-header-bg">
+                    <th colspan="10">Completed Droids</th>
+                </tr>
+                <tr class="card-spacer"><td colspan="10"></td></tr>
+            </tbody>
+            <tbody id="completed-table-body"></tbody>
+        </table>
+    </div>
+
+    <button class="reset-btn" onclick="openResetModal()">Clear All Progress</button>
+
+    <!-- Variant & Recipe Preview Modal (Supports both Mobile Tap & Droid Photo Tap) -->
+    <div id="imageModal" class="image-modal" onclick="closeModal()">
+        <div id="previewModalCard" class="preview-modal-card preview-card-bg col-default" onclick="event.stopPropagation()">
+            <div id="modalTitle" class="preview-modal-title"></div>
+            <img id="modalImage" class="modal-main-photo" src="" alt="Enlarged Droid Photo" onclick="closeModal()">
+            <div id="modalRecipeContainer"></div>
+            <div class="preview-modal-close-hint" onclick="closeModal()">Tap outside or image to close</div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="confirm-modal">
+        <div class="confirm-box">
+            <h3>Clear All Progress?</h3>
+            <p>This action will uncheck all droids for the current view/profile and cannot be undone.</p>
+            <div class="confirm-actions">
+                <button class="confirm-btn confirm-yes" onclick="confirmClearProgress()">Yes, Clear</button>
+                <button class="confirm-btn confirm-no" onclick="closeResetModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDOsmh9DKIhjNz7fMPVtUCyWzi5yeH_VU0",
+            authDomain: "droid-tycoon-bc07f.firebaseapp.com",
+            databaseURL: "https://droid-tycoon-bc07f-default-rtdb.firebaseio.com",
+            projectId: "droid-tycoon-bc07f",
+            storageBucket: "droid-tycoon-bc07f.firebasestorage.app",
+            messagingSenderId: "325884642119",
+            appId: "1:325884642119:web:397ff6a5ceb021d2ba0262"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let activeProfileKey = null;
+        let activeProfileDisplayName = null;
+        let progressUnsubscribe = null;
+        let isApplyingRemoteUpdate = false;
+        let knownProfiles = {}; // { normalizedKey: displayName }
+        let droids = [];
+
+        function getDroidImage(droid) {
+            return (droid.images && droid.images.default) ? droid.images.default : (droid.image || '');
+        }
+
+        const typeImages = {
+            "Worker": "https://droidarchives.co.uk/assets/types/Worker_Droid_-_Droid_-_Droid_Tycoon.png",
+            "Astromech": "https://droidarchives.co.uk/assets/types/Astromech_Droid_-_Droid_-_Droid_Tycoon.png",
+            "Battle": "https://droidarchives.co.uk/assets/types/Battle_Droid_-_Droid_-_Droid_Tycoon.png",
+            "Protocol": "https://droidarchives.co.uk/assets/types/Protocol.svg"
+        };
+
+        const finishes = ["Default", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar", "Kyber", "Scourge"];
+
+        const tableBody = document.getElementById('checklist-table-body');
+        const completedBody = document.getElementById('completed-table-body');
+
+        let currentSort = localStorage.getItem('droidSortPreference') || 'default';
+        let activeFilterColumn = null; 
+        let selectedIngredients = new Set();
+
+        let checkboxes = [];
+        let mainCheckboxes = [];
+        let scourgedexCheckboxes = [];
+        let sparkles = [];
+
+        function isKyberCellComplete(cell) {
+            if (!cell) return false;
+            const kyberBoxes = cell.querySelectorAll('.finish-checkbox');
+            return kyberBoxes.length > 0 && Array.from(kyberBoxes).every(cb => cb.checked);
+        }
+
+        async function fetchDroidsFromDB() {
+            const snapshot = await get(ref(db, 'droids'));
+            if (!snapshot.exists()) {
+                return [];
+            }
+            const rawData = snapshot.val();
+            const list = Array.isArray(rawData) ? rawData.filter(Boolean) : Object.values(rawData);
+            return list.sort((a, b) => {
+                const orderA = typeof a.order === 'number' ? a.order : Number.MAX_SAFE_INTEGER;
+                const orderB = typeof b.order === 'number' ? b.order : Number.MAX_SAFE_INTEGER;
+                if (orderA !== orderB) return orderA - orderB;
+                return String(a.name || '').localeCompare(String(b.name || ''));
+            });
+        }
+
+        function extractUniqueIngredients() {
+            const ingredientMap = new Map();
+            droids.forEach(d => {
+                if (d.recipe && d.recipe !== "??") {
+                    const parts = d.recipe.split('+').map(p => p.trim());
+                    parts.forEach(part => {
+                        const lowerName = part.toLowerCase();
+                        if (!ingredientMap.has(lowerName)) {
+                            const match = droids.find(droid => droid.name.toLowerCase() === lowerName);
+                            ingredientMap.set(lowerName, {
+                                name: match ? match.name : part,
+                                image: match ? getDroidImage(match) : ''
+                            });
+                        }
+                    });
+                }
+            });
+            return Array.from(ingredientMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        function buildIngredientFilterBar() {
+            const container = document.getElementById('ingredient-chips');
+            container.innerHTML = '';
+            const ingredients = extractUniqueIngredients();
+
+            ingredients.forEach(item => {
+                const chip = document.createElement('div');
+                chip.className = 'ingredient-chip';
+                chip.setAttribute('data-ingredient', item.name.toLowerCase());
+                chip.innerHTML = `
+                    <img class="ingredient-chip-img" src="${item.image}" alt="${item.name}" onerror="this.style.display='none'">
+                    <span>${item.name}</span>
+                `;
+                chip.onclick = () => toggleIngredientFilter(item.name.toLowerCase(), chip);
+                container.appendChild(chip);
+            });
+        }
+
+        function toggleIngredientFilter(ingredientLower, chipEl) {
+            if (selectedIngredients.has(ingredientLower)) {
+                selectedIngredients.delete(ingredientLower);
+                chipEl.classList.remove('active');
+            } else {
+                selectedIngredients.add(ingredientLower);
+                chipEl.classList.add('active');
+            }
+            applyFilter();
+        }
+
+        function clearIngredientFilters() {
+            selectedIngredients.clear();
+            document.querySelectorAll('.ingredient-chip').forEach(c => c.classList.remove('active'));
+            applyFilter();
+        }
+
+        function getHoverRecipeHTML(droid, finishClass) {
+            if (!droid.recipe || droid.recipe === "??") return '';
+            const parts = droid.recipe.split('+').map(p => p.trim());
+            const imgParts = parts.map(part => {
+                const match = droids.find(d => d.name.toLowerCase() === part.toLowerCase());
+                if (match) {
+                    const ingImg = (match.images && match.images[finishClass]) ? match.images[finishClass] : getDroidImage(match);
+                    return `<img class="hover-recipe-img" src="${ingImg}" alt="${match.name}">`;
+                }
+                return '';
+            }).filter(Boolean);
+
+            if (imgParts.length > 0) {
+                return `<div class="hover-recipe-container">${imgParts.join('<span class="hover-recipe-plus">+</span>')}</div>`;
+            }
+            return '';
+        }
+
+        function renderChecklistTable() {
+            tableBody.innerHTML = '';
+            completedBody.innerHTML = '';
+
+            droids.forEach((droid, index) => {
+                const row = document.createElement('tr');
+                row.className = 'main-droid-row';
+
+                if (droid.recipe) {
+                    row.classList.add('has-fusion');
+                }
+
+                row.setAttribute('data-index', index); 
+                row.setAttribute('data-name', droid.name.toLowerCase()); 
+
+                const nameCell = document.createElement('td');
+                nameCell.className = 'droid-name-cell';
+                const safeDroidId = droid.name.replace(/[^a-zA-Z0-9]/g, '');
+                const safeType = droid.type || "Worker";
+                const typeImgSrc = typeImages[safeType];
+                const primaryImage = getDroidImage(droid);
+
+                let sparkleHTML = '';
+                if (droid.rarity !== "Iconic") {
+                    sparkleHTML = `<span class="sparkle-icon" data-droid="${safeDroidId}" onclick="toggleSparkle(this)">✨</span>`;
+                }
+
+                nameCell.innerHTML = `
+                    <div class="droid-name-wrapper">
+                        <div class="droid-meta-container">
+                            <img class="type-icon" src="${typeImgSrc}" alt="${safeType}">
+                            <div class="badges-col">
+                                <span class="rarity-badge rarity-${droid.rarity}">${droid.rarity}</span>
+                            </div>
+                        </div>
+                        <img class="droid-photo" src="${primaryImage}" alt="${droid.name} Photo" onclick="openVariantPreview(${index}, 'default', 'Default', '${primaryImage}')" onerror="this.src='https://static.wikia.nocookie.net/starwars/images/8/8c/JawaCharacters-DroidTycoon.png'">
+                        ${sparkleHTML}
+                        <span class="droid-name-text">${droid.name}</span>
+                    </div>
+                `;
+                row.appendChild(nameCell);
+
+                finishes.forEach((finish) => {
+                    const cell = document.createElement('td');
+                    const finishClass = finish.toLowerCase();
+
+                    if (droid.rarity === "Iconic" && finish !== "Default") {
+                        cell.className = `checkbox-cell checked-cell`;
+                    } else if (finish === "Kyber") {
+                        cell.className = `checkbox-cell col-kyber`;
+
+                        const defaultKyberImg = (droid.images && droid.images.kyber) ? droid.images.kyber : primaryImage;
+                        const mainId = `${safeDroidId}-kyber`;
+                        let hoverRecipeHTML = getHoverRecipeHTML(droid, 'kyber');
+
+                        const kyberColorVariants = [
+                            { label: "Kyber Green", key: "kyber-green", img: droid.images ? (droid.images.kyberGreen || defaultKyberImg) : defaultKyberImg },
+                            { label: "Kyber Blue", key: "kyber-blue", img: droid.images ? (droid.images.kyberBlue || defaultKyberImg) : defaultKyberImg },
+                            { label: "Kyber Purple", key: "kyber-purple", img: droid.images ? (droid.images.kyberPurple || defaultKyberImg) : defaultKyberImg },
+                            { label: "Kyber Yellow", key: "kyber-yellow", img: droid.images ? (droid.images.kyberYellow || defaultKyberImg) : defaultKyberImg },
+							{ label: "Kyber Red", key: "kyber-red", img: droid.images ? (droid.images.kyberRed || defaultKyberImg) : defaultKyberImg }
+                        ];
+
+                        let subItemsHTML = '';
+                        kyberColorVariants.forEach(kVar => {
+                            const uniqueId = `${safeDroidId}-${kVar.key}`;
+                            subItemsHTML += `
+                                <div class="kyber-sub-item kyber-sub">
+                                    <input type="checkbox" id="${uniqueId}" class="finish-checkbox main-finish-checkbox kyber-sub-checkbox" data-droid="${safeDroidId}" data-finish="${kVar.key}">
+                                    <label for="${uniqueId}">${kVar.label}</label>
+                                    <button type="button" class="touch-preview-btn" aria-label="Preview ${kVar.label}" onclick="openVariantPreview(${index}, 'kyber', '${kVar.label}', '${kVar.img}')">👁️</button>
+                                    <div class="variant-hover-container col-kyber">
+                                        <img class="variant-hover-photo" src="${kVar.img}" alt="${droid.name} - ${kVar.label}">
+                                        ${hoverRecipeHTML}
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        cell.innerHTML = `
+                            <div class="kyber-group-container">
+                                <div class="kyber-sub-item kyber-main">
+                                    <input type="checkbox" id="${mainId}" class="finish-checkbox main-finish-checkbox" data-droid="${safeDroidId}" data-finish="kyber">
+                                    <label for="${mainId}">Kyber</label>
+                                    <button type="button" class="touch-preview-btn" aria-label="Preview Kyber" onclick="openVariantPreview(${index}, 'kyber', 'Kyber', '${defaultKyberImg}')">👁️</button>
+                                    <div class="variant-hover-container col-kyber">
+                                        <img class="variant-hover-photo" src="${defaultKyberImg}" alt="${droid.name} - Kyber">
+                                        ${hoverRecipeHTML}
+                                    </div>
+                                </div>
+                                ${subItemsHTML}
+                            </div>
+                        `;
+                    } else if (finish === "Scourge") {
+                        cell.className = `checkbox-cell col-scourge`;
+
+                        const uniqueId = `${safeDroidId}-scourge`;
+                        const scourgedexId = `${safeDroidId}-scourgedex`;
+                        const variantImage = (droid.images && droid.images.scourge) ? droid.images.scourge : primaryImage;
+                        let hoverRecipeHTML = getHoverRecipeHTML(droid, 'scourge');
+
+                        cell.innerHTML = `
+                            <div class="scourge-group-container">
+                                <div class="scourge-sub-item scourge-main">
+                                    <input type="checkbox" id="${uniqueId}" class="finish-checkbox main-finish-checkbox" data-droid="${safeDroidId}" data-finish="scourge">
+                                    <label for="${uniqueId}">Scourge</label>
+                                    <button type="button" class="touch-preview-btn" aria-label="Preview Scourge" onclick="openVariantPreview(${index}, 'scourge', 'Scourge', '${variantImage}')">👁️</button>
+                                    <div class="variant-hover-container col-scourge">
+                                        <img class="variant-hover-photo" src="${variantImage}" alt="${droid.name} - Scourge">
+                                        ${hoverRecipeHTML}
+                                    </div>
+                                </div>
+                                <div class="scourge-sub-item scourgedex-sub">
+                                    <input type="checkbox" id="${scourgedexId}" class="scourgedex-checkbox" data-droid="${safeDroidId}">
+                                    <label for="${scourgedexId}">Scourgedex</label>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        cell.className = `checkbox-cell col-${finishClass}`;
+                        const uniqueId = `${safeDroidId}-${finishClass}`;
+                        const variantImage = (droid.images && droid.images[finishClass]) ? droid.images[finishClass] : primaryImage;
+                        let hoverRecipeHTML = getHoverRecipeHTML(droid, finishClass);
+
+                        cell.innerHTML = `
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="${uniqueId}" class="finish-checkbox main-finish-checkbox" data-droid="${safeDroidId}" data-finish="${finishClass}">
+                                <label for="${uniqueId}">${finish}</label>
+                                <button type="button" class="touch-preview-btn" aria-label="Preview ${finish}" onclick="openVariantPreview(${index}, '${finishClass}', '${finish}', '${variantImage}')">👁️</button>
+                                <div class="variant-hover-container col-${finishClass}">
+                                    <img class="variant-hover-photo" src="${variantImage}" alt="${droid.name} - ${finish}">
+                                    ${hoverRecipeHTML}
+                                </div>
+                            </div>
+                        `;
+                    }
+                    row.appendChild(cell);
+                });
+
+                tableBody.appendChild(row);
+
+                if (droid.recipe) {
+                    const fusionRow = document.createElement('tr');
+                    fusionRow.className = 'fusion-row';
+
+                    let recipeHTML = '';
+                    if (droid.recipe === "??") {
+                        recipeHTML = `<strong>Fusion Recipe:</strong>&nbsp; ??`;
+                    } else {
+                        const parts = droid.recipe.split('+').map(p => p.trim());
+                        const formattedParts = parts.map(part => {
+                            const match = droids.find(d => d.name.toLowerCase() === part.toLowerCase());
+                            if (match) {
+                                return `<img class="recipe-mini-img" src="${getDroidImage(match)}" alt="${match.name}"> ${match.name}`;
+                            }
+                            return part;
+                        });
+                        recipeHTML = `<strong>Fusion Recipe:</strong>&nbsp; ${formattedParts.join(' &nbsp;+&nbsp; ')}`;
+                    }
+
+                    fusionRow.innerHTML = `<td colspan="10"><div class="fusion-recipe-text">${recipeHTML}</div></td>`;
+                    tableBody.appendChild(fusionRow);
+                }
+
+                const spacerRow = document.createElement('tr');
+                spacerRow.className = 'card-spacer';
+                spacerRow.innerHTML = `<td colspan="10"></td>`;
+                tableBody.appendChild(spacerRow);
+            });
+
+            checkboxes = document.querySelectorAll('.finish-checkbox');
+            mainCheckboxes = document.querySelectorAll('.main-finish-checkbox');
+            scourgedexCheckboxes = document.querySelectorAll('.scourgedex-checkbox');
+            sparkles = document.querySelectorAll('.sparkle-icon');
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    const cell = e.target.closest('.checkbox-cell');
+                    if (e.target.dataset.finish && e.target.dataset.finish.startsWith('kyber')) {
+                        cell.classList.toggle('checked-cell', isKyberCellComplete(cell));
+                    } else {
+                        cell.classList.toggle('checked-cell', e.target.checked);
+                    }
+
+                    updateRowStatus(e.target.closest('tr'));
+                    updateStats();
+                    applyFilter();
+                    applySort();
+                    if (!isApplyingRemoteUpdate) {
+                        persistProgress();
+                    }
+                });
+            });
+
+            scourgedexCheckboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    updateStats();
+                    if (!isApplyingRemoteUpdate) {
+                        persistProgress();
+                    }
+                });
+            });
+        }
+
+        // --- State Serialization & Storage Helpers ---
+        function collectCurrentState() {
+            const state = {
+                checkboxes: {},
+                scourgedex: {},
+                sparkles: {},
+                sort: currentSort
+            };
+            checkboxes.forEach(cb => {
+                if (cb.checked) state.checkboxes[cb.id] = true;
+            });
+            scourgedexCheckboxes.forEach(cb => {
+                if (cb.checked) state.scourgedex[cb.id] = true;
+            });
+            sparkles.forEach(sp => {
+                if (sp.classList.contains('active')) {
+                    state.sparkles[sp.getAttribute('data-droid')] = true;
+                }
+            });
+            return state;
+        }
+
+        function hasLocalCachedProgress() {
+            for (const cb of checkboxes) {
+                if (localStorage.getItem(cb.id) === 'true') return true;
+            }
+            for (const cb of scourgedexCheckboxes) {
+                if (localStorage.getItem(cb.id) === 'true') return true;
+            }
+            for (const sp of sparkles) {
+                const key = `sparkle-${sp.getAttribute('data-droid')}`;
+                if (localStorage.getItem(key) === 'true') return true;
+            }
+            return false;
+        }
+
+        function clearLocalCache() {
+            checkboxes.forEach(cb => localStorage.removeItem(cb.id));
+            scourgedexCheckboxes.forEach(cb => localStorage.removeItem(cb.id));
+            sparkles.forEach(sp => localStorage.removeItem(`sparkle-${sp.getAttribute('data-droid')}`));
+            localStorage.removeItem('droidSortPreference');
+        }
+
+        function applyStateToUI(state = {}) {
+            isApplyingRemoteUpdate = true;
+            try {
+                const cbMap = state.checkboxes || {};
+                const sdMap = state.scourgedex || {};
+                const spMap = state.sparkles || {};
+
+                checkboxes.forEach(cb => {
+                    cb.checked = Boolean(cbMap[cb.id]);
+                });
+                scourgedexCheckboxes.forEach(cb => {
+                    cb.checked = Boolean(sdMap[cb.id]);
+                });
+                sparkles.forEach(sp => {
+                    const droidKey = sp.getAttribute('data-droid');
+                    if (spMap[droidKey]) {
+                        sp.classList.add('active');
+                    } else {
+                        sp.classList.remove('active');
+                    }
+                });
+
+                currentSort = state.sort || 'default';
+                updateAllRowsAndStats();
+                applySort();
+            } finally {
+                isApplyingRemoteUpdate = false;
+            }
+        }
+
+        function loadLocalStateToUI() {
+            const state = {
+                checkboxes: {},
+                scourgedex: {},
+                sparkles: {},
+                sort: localStorage.getItem('droidSortPreference') || 'default'
+            };
+            checkboxes.forEach(cb => {
+                if (localStorage.getItem(cb.id) === 'true') state.checkboxes[cb.id] = true;
+            });
+            scourgedexCheckboxes.forEach(cb => {
+                if (localStorage.getItem(cb.id) === 'true') state.scourgedex[cb.id] = true;
+            });
+            sparkles.forEach(sp => {
+                const key = `sparkle-${sp.getAttribute('data-droid')}`;
+                if (localStorage.getItem(key) === 'true') {
+                    state.sparkles[sp.getAttribute('data-droid')] = true;
+                }
+            });
+            applyStateToUI(state);
+            updateCacheNotice();
+        }
+
+        function updateCacheNotice() {
+            const notice = document.getElementById('profile-cache-notice');
+            if (!activeProfileKey && hasLocalCachedProgress()) {
+                notice.style.display = 'block';
+            } else {
+                notice.style.display = 'none';
+            }
+        }
+
+        async function persistProgress() {
+            if (activeProfileKey) {
+                const state = collectCurrentState();
+                try {
+                    await set(ref(db, `profiles/${activeProfileKey}/progress`), state);
+                } catch (err) {
+                    console.error("Failed to save progress to Firebase:", err);
+                }
+            } else {
+                checkboxes.forEach(cb => {
+                    if (cb.checked) localStorage.setItem(cb.id, 'true');
+                    else localStorage.removeItem(cb.id);
+                });
+                scourgedexCheckboxes.forEach(cb => {
+                    if (cb.checked) localStorage.setItem(cb.id, 'true');
+                    else localStorage.removeItem(cb.id);
+                });
+                sparkles.forEach(sp => {
+                    const key = `sparkle-${sp.getAttribute('data-droid')}`;
+                    if (sp.classList.contains('active')) localStorage.setItem(key, 'true');
+                    else localStorage.removeItem(key);
+                });
+                localStorage.setItem('droidSortPreference', currentSort);
+                updateCacheNotice();
+            }
+        }
+
+        // --- Real-Time Multi-Device Sync ---
+        function stopRealtimeSync() {
+            if (typeof progressUnsubscribe === 'function') {
+                progressUnsubscribe();
+                progressUnsubscribe = null;
+            }
+        }
+
+        function startRealtimeSync(profileKey) {
+            stopRealtimeSync();
+            const progressRef = ref(db, `profiles/${profileKey}/progress`);
+            progressUnsubscribe = onValue(progressRef, (snapshot) => {
+                if (activeProfileKey !== profileKey) return;
+                const remoteProgress = snapshot.exists() ? snapshot.val() : {};
+                applyStateToUI(remoteProgress);
+            }, (err) => {
+                console.error("Real-time sync listener error:", err);
+            });
+        }
+
+        async function refreshActiveProfileFromCloud() {
+            if (!activeProfileKey) return;
+            try {
+                const snap = await get(ref(db, `profiles/${activeProfileKey}/progress`));
+                if (snap.exists()) {
+                    applyStateToUI(snap.val() || {});
+                }
+            } catch (err) {
+                console.error("Failed to refresh progress on resume:", err);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && activeProfileKey) {
+                refreshActiveProfileFromCloud();
+            }
+        });
+
+        window.addEventListener('focus', () => {
+            if (activeProfileKey) {
+                refreshActiveProfileFromCloud();
+            }
+        });
+
+        // --- Firebase Profile Management ---
+        function normalizeProfileKey(name) {
+            return name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
+        }
+
+        function setProfileError(msg) {
+            document.getElementById('profile-error').textContent = msg || '';
+        }
+
+        async function loadProfileDropdown() {
+            const select = document.getElementById('profile-select');
+            try {
+                const snapshot = await get(ref(db, 'profileNames'));
+                knownProfiles = snapshot.exists() ? snapshot.val() : {};
+            } catch (err) {
+                console.error("Error loading profile list:", err);
+                setProfileError("Unable to load profiles from database.");
+                knownProfiles = {};
+            }
+
+            select.innerHTML = `
+                <option value="">-- Select Profile --</option>
+                <option value="__new__">➕ Add New Profile...</option>
+            `;
+
+            const entries = Object.entries(knownProfiles).sort((a, b) =>
+                String(a[1]).localeCompare(String(b[1]), undefined, { sensitivity: 'base' })
+            );
+
+            entries.forEach(([key, displayName]) => {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = displayName;
+                select.appendChild(opt);
+            });
+        }
+
+        function handleProfileSelectChange() {
+            setProfileError('');
+            const select = document.getElementById('profile-select');
+            const newNameInput = document.getElementById('new-profile-name');
+            const actionBtn = document.getElementById('profile-action-btn');
+            const pinInput = document.getElementById('profile-pin');
+
+            pinInput.value = '';
+
+            if (select.value === '__new__') {
+                newNameInput.style.display = 'inline-block';
+                newNameInput.focus();
+                actionBtn.textContent = 'Create Profile';
+                actionBtn.classList.add('create-btn');
+            } else {
+                newNameInput.style.display = 'none';
+                newNameInput.value = '';
+                actionBtn.textContent = 'Load Profile';
+                actionBtn.classList.remove('create-btn');
+            }
+        }
+
+        async function submitProfileAction() {
+            setProfileError('');
+            const select = document.getElementById('profile-select');
+            const pinInput = document.getElementById('profile-pin');
+            const pin = pinInput.value.trim();
+
+            if (!/^\d{4,}$/.test(pin)) {
+                setProfileError("PIN must be at least 4 numeric digits.");
+                pinInput.focus();
+                return;
+            }
+
+            if (select.value === '__new__') {
+                const rawName = document.getElementById('new-profile-name').value.trim();
+                if (!rawName) {
+                    setProfileError("Please enter a profile name.");
+                    document.getElementById('new-profile-name').focus();
+                    return;
+                }
+
+                const normalizedKey = normalizeProfileKey(rawName);
+                if (!normalizedKey) {
+                    setProfileError("Please enter a valid profile name.");
+                    return;
+                }
+
+                try {
+                    const namesSnap = await get(ref(db, 'profileNames'));
+                    const latestNames = namesSnap.exists() ? namesSnap.val() : {};
+                    const duplicateExists = Object.keys(latestNames).some(
+                        existingKey => existingKey.toLowerCase() === normalizedKey
+                    ) || Object.values(latestNames).some(
+                        existingName => String(existingName).trim().toLowerCase() === rawName.toLowerCase()
+                    );
+
+                    if (duplicateExists) {
+                        setProfileError(`A profile named "${rawName}" already exists (case-insensitive).`);
+                        return;
+                    }
+
+                    const initialProgress = collectCurrentState();
+
+                    await set(ref(db, `profileNames/${normalizedKey}`), rawName);
+                    await set(ref(db, `profiles/${normalizedKey}`), {
+                        name: rawName,
+                        pin: pin,
+                        progress: initialProgress
+                    });
+
+                    clearLocalCache();
+
+                    activeProfileKey = normalizedKey;
+                    activeProfileDisplayName = rawName;
+                    pinInput.value = '';
+                    document.getElementById('new-profile-name').value = '';
+
+                    await loadProfileDropdown();
+                    enterActiveProfileUI();
+                    startRealtimeSync(normalizedKey);
+                } catch (err) {
+                    console.error("Profile creation error:", err);
+                    setProfileError("Failed to create profile. Please try again.");
+                }
+            } else {
+                const selectedKey = select.value;
+                if (!selectedKey) {
+                    setProfileError("Please select an existing profile or add a new one.");
+                    return;
+                }
+
+                try {
+                    const profileSnap = await get(ref(db, `profiles/${selectedKey}`));
+                    if (!profileSnap.exists()) {
+                        setProfileError("Selected profile was not found in the database.");
+                        return;
+                    }
+
+                    const profileData = profileSnap.val();
+                    if (String(profileData.pin) !== pin) {
+                        setProfileError("Incorrect PIN for this profile.");
+                        pinInput.value = '';
+                        pinInput.focus();
+                        return;
+                    }
+
+                    activeProfileKey = selectedKey;
+                    activeProfileDisplayName = profileData.name || knownProfiles[selectedKey] || selectedKey;
+                    pinInput.value = '';
+
+                    applyStateToUI(profileData.progress || {});
+                    enterActiveProfileUI();
+                    startRealtimeSync(selectedKey);
+                } catch (err) {
+                    console.error("Profile load error:", err);
+                    setProfileError("Failed to load profile. Please try again.");
+                }
+            }
+        }
+
+        function enterActiveProfileUI() {
+            document.getElementById('profile-auth-row').style.display = 'none';
+            document.getElementById('profile-active-row').style.display = 'flex';
+            document.getElementById('active-profile-display').textContent = activeProfileDisplayName;
+            document.getElementById('sync-subtitle').textContent = `Live cloud sync active for ${activeProfileDisplayName}`;
+            updateCacheNotice();
+        }
+
+        async function switchProfile() {
+            stopRealtimeSync();
+            activeProfileKey = null;
+            activeProfileDisplayName = null;
+            setProfileError('');
+            document.getElementById('profile-active-row').style.display = 'none';
+            document.getElementById('profile-auth-row').style.display = 'flex';
+            document.getElementById('profile-select').value = '';
+            handleProfileSelectChange();
+            document.getElementById('sync-subtitle').textContent = 'Select or create a profile to sync progress to the cloud';
+
+            await loadProfileDropdown();
+            loadLocalStateToUI();
+        }
+
+        document.getElementById('profile-pin').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitProfileAction();
+        });
+        document.getElementById('new-profile-name').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitProfileAction();
+        });
+
+        // --- Checklist Row, Stats, Sort & Filter Logic ---
+        function updateRowStatus(row) {
+            const nameCell = row.querySelector('.droid-name-cell');
+            const rowMainCheckboxes = row.querySelectorAll('.main-finish-checkbox');
+            const sparkle = row.querySelector('.sparkle-icon');
+            const allChecked = Array.from(rowMainCheckboxes).every(cb => cb.checked);
+
+            // Capture sibling references BEFORE moving `row` in the DOM
+            let nextEl = row.nextElementSibling;
+            let fusionRow = null;
+            let spacer = null;
+
+            if (nextEl && nextEl.classList.contains('fusion-row')) {
+                fusionRow = nextEl;
+                nextEl = fusionRow.nextElementSibling;
+            }
+            if (nextEl && nextEl.classList.contains('card-spacer')) {
+                spacer = nextEl;
+            }
+
+            if (allChecked) {
+                nameCell.classList.add('row-complete');
+                completedBody.appendChild(row);
+                if (fusionRow) completedBody.appendChild(fusionRow);
+                if (spacer) completedBody.appendChild(spacer);
+            } else {
+                nameCell.classList.remove('row-complete');
+                tableBody.appendChild(row);
+                if (fusionRow) tableBody.appendChild(fusionRow);
+                if (spacer) tableBody.appendChild(spacer);
+            }
+
+            // Flawless status reflects the sparkle icon state regardless of row section
+            row.classList.toggle('row-flawless', Boolean(sparkle && sparkle.classList.contains('active')));
+
+            updateCompletedHeader();
+        }
+
+        function updateCompletedHeader() {
+            const hasCompleted = completedBody.querySelectorAll('tr.main-droid-row').length > 0;
+            document.getElementById('completed-header').style.display = hasCompleted ? '' : 'none';
+        }
+
+        function updateStats() {
+            finishes.forEach(finish => {
+                const finishLower = finish.toLowerCase();
+                let checkedCount = 0;
+                let totalCount = 0;
+
+                if (finishLower === 'kyber') {
+                    const kyberCells = document.querySelectorAll('tr.main-droid-row td.col-kyber');
+                    totalCount = kyberCells.length;
+                    kyberCells.forEach(cell => {
+                        if (isKyberCellComplete(cell)) {
+                            checkedCount++;
+                        }
+                    });
+                } else {
+                    const finishCheckboxes = document.querySelectorAll(`.main-finish-checkbox[data-finish="${finishLower}"]`);
+                    totalCount = finishCheckboxes.length;
+                    checkedCount = Array.from(finishCheckboxes).filter(cb => cb.checked).length;
+                }
+
+                const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+                const statEl = document.getElementById(`stat-${finishLower}`);
+                if (statEl) statEl.textContent = `${checkedCount}/${totalCount} (${pct}%)`;
+            });
+
+            const totalScourgedex = scourgedexCheckboxes.length;
+            const checkedScourgedex = Array.from(scourgedexCheckboxes).filter(cb => cb.checked).length;
+            const scourgedexStatEl = document.getElementById('stat-scourgedex');
+            if (scourgedexStatEl) {
+                scourgedexStatEl.textContent = `Scourgedex: ${checkedScourgedex}/${totalScourgedex}`;
+            }
+
+            const totalSparkleDroids = sparkles.length;
+            const flawlessCount = document.querySelectorAll('tr.main-droid-row.row-flawless').length;
+            const flawlessPct = totalSparkleDroids > 0 ? Math.round((flawlessCount / totalSparkleDroids) * 100) : 0;
+            const flawlessEl = document.getElementById('stat-flawless');
+            if (flawlessEl) flawlessEl.textContent = `Flawless: ${flawlessCount}/${totalSparkleDroids} (${flawlessPct}%)`;
+        }
+
+        function updateAllRowsAndStats() {
+            checkboxes.forEach(cb => {
+                const cell = cb.closest('.checkbox-cell');
+                if (cell) {
+                    if (cb.dataset.finish && cb.dataset.finish.startsWith('kyber')) {
+                        cell.classList.toggle('checked-cell', isKyberCellComplete(cell));
+                    } else {
+                        cell.classList.toggle('checked-cell', cb.checked);
+                    }
+                }
+            });
+
+            document.querySelectorAll('tr.main-droid-row').forEach(row => {
+                updateRowStatus(row);
+            });
+            updateStats();
+            applyFilter();
+        }
+
+        function toggleSparkle(icon) {
+            icon.classList.toggle('active');
+            const row = icon.closest('tr');
+            row.classList.toggle('row-flawless', icon.classList.contains('active'));
+            updateStats();
+            persistProgress();
+        }
+
+        function toggleSort() {
+            currentSort = currentSort === 'default' ? 'alpha' : 'default';
+            applySort();
+            persistProgress();
+        }
+
+        function applySort() {
+            const btn = document.getElementById('sort-toggle-btn');
+            if (currentSort === 'alpha') {
+                btn.textContent = "📋 Sort: Default Order";
+                btn.classList.add('sort-active');
+            } else {
+                btn.textContent = "🔤 Sort: Alphabetical";
+                btn.classList.remove('sort-active');
+            }
+
+            [tableBody, completedBody].forEach(tbody => {
+                const mainRows = Array.from(tbody.querySelectorAll('tr.main-droid-row'));
+                mainRows.sort((a, b) => {
+                    if (currentSort === 'alpha') {
+                        return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+                    } else {
+                        return parseInt(a.getAttribute('data-index')) - parseInt(b.getAttribute('data-index'));
+                    }
+                });
+                mainRows.forEach(row => {
+                    const nextEl = row.nextElementSibling;
+                    let fusionRow = null;
+                    let spacerRow = null;
+
+                    if (nextEl && nextEl.classList.contains('fusion-row')) {
+                        fusionRow = nextEl;
+                        if (fusionRow.nextElementSibling && fusionRow.nextElementSibling.classList.contains('card-spacer')) {
+                            spacerRow = fusionRow.nextElementSibling;
+                        }
+                    } else if (nextEl && nextEl.classList.contains('card-spacer')) {
+                        spacerRow = nextEl;
+                    }
+
+                    tbody.appendChild(row);
+                    if (fusionRow) tbody.appendChild(fusionRow);
+                    if (spacerRow) tbody.appendChild(spacerRow);
+                });
+            });
+        }
+
+        function toggleFilter(finish) {
+            const headers = document.querySelectorAll('.filter-header');
+            if (activeFilterColumn === finish) {
+                activeFilterColumn = null;
+                headers.forEach(h => h.classList.remove('filter-active'));
+            } else {
+                activeFilterColumn = finish;
+                headers.forEach(h => h.classList.remove('filter-active'));
+                document.querySelector(`.th-${finish}`).classList.add('filter-active');
+            }
+            applyFilter();
+        }
+
+        function applyFilter() {
+            document.querySelectorAll('tr.main-droid-row').forEach(row => {
+                let showRow = true;
+
+                if (activeFilterColumn) {
+                    if (activeFilterColumn === 'kyber') {
+                        const kyberCell = row.querySelector('td.col-kyber');
+                        if (!kyberCell || isKyberCellComplete(kyberCell)) showRow = false;
+                    } else {
+                        const cb = row.querySelector(`.main-finish-checkbox[data-finish="${activeFilterColumn}"]`);
+                        if (!cb || cb.checked) showRow = false;
+                    }
+                }
+
+                if (showRow && selectedIngredients.size > 0) {
+                    const rowIndex = parseInt(row.getAttribute('data-index'));
+                    const droid = droids[rowIndex];
+                    if (!droid || !droid.recipe || droid.recipe === "??") {
+                        showRow = false;
+                    } else {
+                        const recipeParts = droid.recipe.split('+').map(p => p.trim().toLowerCase());
+                        const hasAllSelected = Array.from(selectedIngredients).every(sel => recipeParts.includes(sel));
+                        if (!hasAllSelected) showRow = false;
+                    }
+                }
+
+                row.style.display = showRow ? '' : 'none';
+
+                let nextEl = row.nextElementSibling;
+                if (nextEl && nextEl.classList.contains('fusion-row')) {
+                    nextEl.style.display = showRow ? '' : 'none';
+                    nextEl = nextEl.nextElementSibling;
+                }
+                if (nextEl && nextEl.classList.contains('card-spacer')) {
+                    nextEl.style.display = showRow ? '' : 'none';
+                }
+            });
+            updateCompletedHeader();
+        }
+
+        function openVariantPreview(droidIndex, finishClass, finishLabel, imgSrc) {
+            const droid = droids[droidIndex];
+            const modal = document.getElementById('imageModal');
+            const card = document.getElementById('previewModalCard');
+            const titleEl = document.getElementById('modalTitle');
+            const imgEl = document.getElementById('modalImage');
+            const recipeContainer = document.getElementById('modalRecipeContainer');
+
+            card.className = `preview-modal-card preview-card-bg col-${finishClass}`;
+            titleEl.textContent = droid ? `${droid.name} — ${finishLabel}` : finishLabel;
+            imgEl.src = imgSrc;
+            recipeContainer.innerHTML = droid ? getHoverRecipeHTML(droid, finishClass) : '';
+            modal.style.display = 'flex';
+        }
+
+        function openModal(imgSrc) {
+            const modal = document.getElementById('imageModal');
+            const card = document.getElementById('previewModalCard');
+            card.className = 'preview-modal-card preview-card-bg col-default';
+            document.getElementById('modalTitle').textContent = '';
+            document.getElementById('modalRecipeContainer').innerHTML = '';
+            document.getElementById('modalImage').src = imgSrc;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('imageModal').style.display = 'none'; }
+        function openResetModal() { document.getElementById('confirmModal').style.display = 'flex'; }
+        function closeResetModal() { document.getElementById('confirmModal').style.display = 'none'; }
+
+        function confirmClearProgress() {
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+                const cell = cb.closest('.checkbox-cell');
+                if (cell) cell.classList.remove('checked-cell');
+            });
+            scourgedexCheckboxes.forEach(cb => {
+                cb.checked = false;
+            });
+            sparkles.forEach(sp => {
+                sp.classList.remove('active');
+            });
+
+            document.querySelectorAll('tr.main-droid-row').forEach(row => updateRowStatus(row));
+            updateStats();
+            applyFilter();
+            applySort();
+            persistProgress();
+            closeResetModal();
+        }
+
+        // Expose functions to inline HTML handlers
+        window.toggleSort = toggleSort;
+        window.clearIngredientFilters = clearIngredientFilters;
+        window.toggleFilter = toggleFilter;
+        window.toggleSparkle = toggleSparkle;
+        window.openVariantPreview = openVariantPreview;
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.openResetModal = openResetModal;
+        window.closeResetModal = closeResetModal;
+        window.confirmClearProgress = confirmClearProgress;
+        window.handleProfileSelectChange = handleProfileSelectChange;
+        window.submitProfileAction = submitProfileAction;
+        window.switchProfile = switchProfile;
+
+        // Initialize page
+        async function initApp() {
+            try {
+                droids = await fetchDroidsFromDB();
+                if (droids.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="10" style="padding: 24px; font-weight: bold; color: #dc3545;">No droids found in database.</td></tr>';
+                } else {
+                    buildIngredientFilterBar();
+                    renderChecklistTable();
+                    loadLocalStateToUI();
+                }
+            } catch (err) {
+                console.error("Failed to load droids from Firebase:", err);
+                tableBody.innerHTML = '<tr><td colspan="10" style="padding: 24px; font-weight: bold; color: #dc3545;">Error loading droids from database. Check Firebase read rules.</td></tr>';
+            }
+
+            await loadProfileDropdown();
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
