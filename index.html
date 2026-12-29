@@ -852,8 +852,8 @@
         .confirm-yes { background-color: #dc3545; color: white; }
         .confirm-no { background-color: #6c757d; color: white; }
 
-        /* --- Mobile & Tablet Responsive Overrides --- */
-        @media (max-width: 1180px) {
+        /* --- Mobile Stacked Card Layout (Automatically reverts to standard table in Desktop View >= 901px) --- */
+        @media (max-width: 900px) {
             html {
                 overflow-x: hidden;
             }
@@ -879,17 +879,188 @@
                 display: block;
                 width: 100%;
                 max-width: 100%;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
+                overflow-x: hidden;
                 padding-bottom: 8px;
             }
             .ingredient-filter-panel {
                 width: 100%;
+                min-width: 0;
                 padding: 12px;
-                margin-bottom: 18px;
+                margin-bottom: 16px;
             }
             .droid-photo:hover {
                 transform: none;
+            }
+
+            /* Convert table structure into stacked cards */
+            table, thead, tbody, tr, th, td {
+                display: block;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                white-space: normal !important;
+            }
+            colgroup {
+                display: none;
+            }
+
+            /* Compact 2-column grid for stats summary */
+            thead tr.stats-row {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+                margin-bottom: 10px;
+            }
+            .stats-row th {
+                border: 1px solid #e2e8f0;
+                border-radius: 6px;
+                padding: 6px 8px;
+                background: #f8f9fa;
+            }
+            .header-stats {
+                font-size: 0.85em;
+            }
+            .sub-stat-text {
+                font-size: 0.78em;
+            }
+
+            /* Compact 2-column filter buttons */
+            thead tr.title-row {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+                margin-bottom: 12px;
+            }
+            thead tr.title-row th:first-child {
+                display: none;
+            }
+            thead tr.title-row th {
+                border-radius: 6px;
+                padding: 8px 6px;
+                font-size: 0.9em;
+            }
+
+            /* Hide desktop spacer rows on mobile */
+            tr.card-spacer {
+                display: none !important;
+            }
+
+            /* Completed section header */
+            tr.section-header-row th {
+                border-radius: 8px;
+                padding: 10px;
+                margin: 16px 0 12px 0;
+            }
+
+            /* Each droid row becomes a stacked card */
+            tr.main-droid-row {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+                background: #fff;
+                border: 1px solid #cbd5e1;
+                border-radius: 10px;
+                padding: 10px;
+                margin-bottom: 12px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+            }
+            tr.main-droid-row.has-fusion {
+                margin-bottom: 0;
+                border-bottom: none;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+                box-shadow: none;
+            }
+
+            /* Droid header spans full card width */
+            tr.main-droid-row td.droid-name-cell {
+                grid-column: 1 / -1;
+                border: 1px solid #ddd !important;
+                border-radius: 8px !important;
+                padding: 8px 10px;
+                margin-bottom: 2px;
+                box-shadow: none !important;
+            }
+            .droid-name-wrapper {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .droid-meta-container {
+                margin-right: 4px;
+            }
+
+            /* Standard finish cells sit in a 2-column grid */
+            tr.main-droid-row td.checkbox-cell {
+                border: 1px solid rgba(0,0,0,0.18) !important;
+                border-radius: 6px !important;
+                padding: 8px 6px;
+                min-height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: none !important;
+            }
+
+            /* Kyber & Scourge span full width for clean sub-variant layout */
+            tr.main-droid-row td.col-kyber,
+            tr.main-droid-row td.col-scourge {
+                grid-column: 1 / -1;
+                padding: 8px 10px;
+            }
+            .kyber-group-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                width: 100%;
+                gap: 6px 10px;
+            }
+            .kyber-sub-item.kyber-main {
+                grid-column: 1 / -1;
+                justify-content: center;
+            }
+            .kyber-sub-item.kyber-sub {
+                padding-left: 4px;
+            }
+            .scourge-group-container {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                width: 100%;
+                gap: 8px;
+            }
+            .scourge-sub-item.scourge-main {
+                border-bottom: none;
+                margin-bottom: 0;
+                padding-bottom: 0;
+                width: auto;
+            }
+            .scourge-sub-item.scourgedex-sub {
+                padding-left: 0;
+                width: auto;
+            }
+
+            /* Hide empty placeholder cells for Iconic droids */
+            tr.main-droid-row td.checkbox-cell:empty {
+                display: none;
+            }
+
+            /* Fusion recipe attaches cleanly below its droid card */
+            tr.fusion-row {
+                display: block !important;
+                margin-bottom: 12px;
+            }
+            tr.fusion-row td {
+                border: 1px solid #bbb !important;
+                border-top: none !important;
+                border-radius: 0 0 10px 10px !important;
+                padding: 8px 10px 10px 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+            }
+            .fusion-recipe-text {
+                flex-wrap: wrap;
+                white-space: normal;
+                font-size: 0.95em;
+                gap: 4px;
             }
         }
 
